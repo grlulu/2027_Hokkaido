@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>2027 年 1 月北海道 Club Med Tomamu 行程總覽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2f5; --card:#ffffff; --ink:#1d2933; --muted:#5d6d78;
+    --line:#d8e1e7; --accent:#2e6f8e; --accent-soft:#e0eef4;
+    --green:#2f6b4f; --green-soft:#e2efe4; --amber:#9a6a12; --amber-soft:#fbf0d3;
+    --shadow:0 2px 14px rgba(30,55,70,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10161a; --card:#1a2228; --ink:#e9eff3; --muted:#a7b6bf;
+      --line:#2c3941; --accent:#8fc6dd; --accent-soft:#1c303c;
+      --green:#7fc79e; --green-soft:#1e3329; --amber:#e8c26a; --amber-soft:#3a2f14;
+      --shadow:0 2px 14px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.65;font-size:16px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 56px}
+  h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.3}
+  a{color:var(--accent)}
+  .title{margin:28px 0 4px;font-size:clamp(1.7rem,6vw,2.5rem);font-weight:900}
+  .subtitle{margin:0;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+  .chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.9rem;font-weight:500}
+  .route{margin:18px 0 0;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:14px 18px;box-shadow:var(--shadow)}
+  .route .lbl{font-size:.82rem;color:var(--muted);font-weight:700;letter-spacing:.08em}
+  .route .path{font-family:"Noto Serif TC",serif;font-weight:700;font-size:1.02rem;margin-top:4px}
+  .route .arr{color:var(--accent);margin:0 2px}
+  .flights{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+  @media(min-width:640px){.flights{grid-template-columns:1fr 1fr}}
+  .flight{background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+  .flight .f-head{font-weight:700}
+  .flight .f-body{font-size:.93rem}
+  .flight .f-body span{color:var(--muted)}
+  section{margin-top:36px}
+  .sec-title{font-size:1.35rem;font-weight:700;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  nav.daynav{position:sticky;top:0;z-index:10;margin:28px -16px 0;padding:10px 16px;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  nav.daynav .row{display:flex;flex-wrap:wrap;gap:6px;max-width:880px;margin:0 auto}
+  nav.daynav a{display:inline-flex;align-items:center;min-height:38px;padding:4px 13px;
+    border-radius:999px;background:var(--card);border:1px solid var(--line);
+    color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:500}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:20px 20px 16px;margin-top:18px;scroll-margin-top:120px}
+  .day-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+  .day-badge{background:var(--green);color:#fff;font-weight:700;border-radius:8px;
+    padding:2px 10px;font-size:.88rem;letter-spacing:.04em}
+  @media (prefers-color-scheme: dark){.day-badge{color:#0e1a13}}
+  .day-head h3{margin:0;font-size:1.22rem;font-weight:700}
+  .day-date{color:var(--muted);font-weight:500;font-size:.95rem}
+  .tag{display:inline-flex;align-items:center;border-radius:999px;padding:2px 11px;
+    font-size:.8rem;font-weight:700;vertical-align:middle}
+  .tag-booked{background:var(--green-soft);color:var(--green)}
+  .tag-pending{background:var(--amber-soft);color:var(--amber)}
+  .timeline{list-style:none;margin:16px 0 4px;padding:0}
+  .timeline li{display:grid;grid-template-columns:82px 18px 1fr;gap:0 6px;position:relative;padding-bottom:14px}
+  .timeline li:last-child{padding-bottom:4px}
+  .timeline .t{font-weight:700;font-size:.92rem;color:var(--green);text-align:right;
+    padding-top:1px;font-variant-numeric:tabular-nums}
+  .timeline .dot{position:relative;display:flex;justify-content:center}
+  .timeline .dot::before{content:"";width:9px;height:9px;border-radius:50%;
+    background:var(--accent);margin-top:8px;z-index:1}
+  .timeline li:not(:last-child) .dot::after{content:"";position:absolute;top:20px;bottom:-6px;
+    width:2px;background:var(--line)}
+  .timeline .what{font-size:.97rem}
+  .timeline .what small{display:block;color:var(--muted);font-size:.88rem}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:6px 20px}
+  .box ul{margin:10px 0;padding-left:1.2em}
+  .box li{margin:7px 0}
+  .warn{background:var(--amber-soft);border:1px solid var(--line);border-radius:16px;padding:6px 20px}
+  .warn ul{margin:10px 0;padding-left:1.2em}
+  .warn li{margin:7px 0}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.95rem;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  th{width:34%;color:var(--muted);font-weight:700}
+  footer{margin-top:40px;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1 class="title">2027 年 1 月北海道<br>Club Med Tomamu 行程總覽</h1>
+  <p class="subtitle">6 天 5 夜精緻全包式滑雪假期 · 2027/01/29（五）– 02/03（三）· 4 人</p>
+
+  <ul class="chips">
+    <li>Club Med 北海道 Tomamu</li>
+    <li>C4 四人標準房 · 5 晚</li>
+    <li>含來回機票＋機場接駁</li>
+    <li>雪票 1/29–2/3</li>
+    <li>滑雪課程 1/30–2/2</li>
+  </ul>
+
+  <div class="route">
+    <div class="lbl">路線</div>
+    <div class="path">桃園機場 <span class="arr">→</span> 新千歲機場 <span class="arr">→</span> Club Med Tomamu（5 晚）<span class="arr">→</span> 新千歲機場 <span class="arr">→</span> 桃園機場</div>
+    <div class="flights">
+      <div class="flight">
+        <div class="f-head">去程 · 1/29（五）星宇航空 JX850 · 經濟艙</div>
+        <div class="f-body">09:20 桃園國際機場（第一航廈）出發<br>14:05 抵達新千歲機場 <span>（日本時間）</span></div>
+      </div>
+      <div class="flight">
+        <div class="f-head">回程 · 2/3（三）星宇航空 JX851 · 經濟艙</div>
+        <div class="f-body">15:20 新千歲機場出發 <span>（日本時間）</span><br>19:05 抵達桃園國際機場</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="booking">
+    <h2 class="sec-title">訂房與假期內容</h2>
+    <table>
+      <tr><th>度假村</th><td>Club Med 北海道 Tomamu</td></tr>
+      <tr><th>住宿期間</th><td>2027/01/29 入住 – 2027/02/03 退房，共 5 晚</td></tr>
+      <tr><th>房型／人數</th><td>C4 四人標準房，可入住 4 人；共 4 人入住</td></tr>
+      <tr><th>假期方案</th><td>精緻全包式假期，含來回機票、機場–度假村接駁、全日食宿、活動及派對（依行前須知分類，應屬 A 方案，請以入住憑證為準）</td></tr>
+      <tr><th>雪票</th><td>A 方案為抵達日–退房日（1/29–2/3）；退房日雪票及公共設施可使用至 15:00 前</td></tr>
+      <tr><th>滑雪課程</th><td>抵達第 2 日–退房前 1 日（1/30–2/2）；團體課程須提前一日預訂、每日至滑雪學校櫃台登記隔日課程</td></tr>
+      <tr><th>稅費</th><td>已含住宿稅與北海道住宿稅（LODGING TAX／HOKKAIDO LODGING TAX）</td></tr>
+      <tr><th>入住／退房</th><td>入住 15:00 以後；退房 10:00 以前。延遲退房須於退房前一天 12:00 前洽櫃檯（額外付費）</td></tr>
+    </table>
+  </section>
+
+  <nav class="daynav" aria-label="每日行程">
+    <div class="row">
+      <a href="#day1">Day 1 · 1/29</a>
+      <a href="#day2">Day 2 · 1/30</a>
+      <a href="#day3">Day 3 · 1/31</a>
+      <a href="#day4">Day 4 · 2/1</a>
+      <a href="#day5">Day 5 · 2/2</a>
+      <a href="#day6">Day 6 · 2/3</a>
+      <a href="#checklist">行前須知</a>
+    </div>
+  </nav>
+
+  <section id="days">
+    <h2 class="sec-title">每日行程</h2>
+
+    <article class="day" id="day1">
+      <div class="day-head"><span class="day-badge">Day 1</span><h3>出發日 · 抵達 Tomamu</h3><span class="day-date">1/29（五）</span><span class="tag tag-booked">航班＋接駁已含</span></div>
+      <ul class="timeline">
+        <li><span class="t">06:50</span><span class="dot"></span><span class="what">抵達桃園機場第一航廈<small>行前須知建議起飛前 2.5 小時抵達，自行至星宇航空櫃檯憑電子機票紀錄及護照辦理登機</small></span></li>
+        <li><span class="t">09:20</span><span class="dot"></span><span class="what">JX850 起飛，桃園 → 新千歲</span></li>
+        <li><span class="t">14:05</span><span class="dot"></span><span class="what">抵達新千歲機場（日本時間）<small>通關、提領行李後，至國際線航廈入境大廳 Club Med 接機櫃台報到</small></span></li>
+        <li><span class="t">16:30</span><span class="dot"></span><span class="what">接駁車出發（推算）<small>依行前須知班表，14:05 降落對應 TOM07：國際航廈 16:30 出發。實際班次以櫃台報到為準，機場等待約 1–3.5 小時</small></span></li>
+        <li><span class="t">18:30</span><span class="dot"></span><span class="what">抵達 Club Med Tomamu（推算）<small>車程約 90–120 分鐘，依天氣與路況而定</small></span></li>
+        <li><span class="t">晚間</span><span class="dot"></span><span class="what">入住、用晚餐、先租好隔天雪具<small>出示入住憑證（Voucher）與護照；雪具含安全帽，滑雪務必配戴。兒童俱樂部與隔日滑雪課程記得先登記</small></span></li>
+      </ul>
+    </article>
+
+    <article class="day" id="day2">
+      <div class="day-head"><span class="day-badge">Day 2</span><h3>滑雪課程第 1 天</h3><span class="day-date">1/30（六）</span></div>
+      <ul class="timeline">
+        <li><span class="t">07:00</span><span class="dot"></span><span class="what">早餐（主餐廳約 07:00–09:30）</span></li>
+        <li><span class="t">上午</span><span class="dot"></span><span class="what">團體滑雪課程／兒童俱樂部<small>課程時段依級別不同（約 09:00–10:15 間陸續出發），課程前 15 分鐘穿雪鞋至雪具中心集合；4–11 歲兒童參加團體滑雪課程須登記兒童俱樂部</small></span></li>
+        <li><span class="t">中午</span><span class="dot"></span><span class="what">午餐（約 12:15–14:00，另有晚午餐 14:00–15:00）</span></li>
+        <li><span class="t">下午</span><span class="dot"></span><span class="what">下午課程／自由滑雪／Mina Mina 造浪池<small>造浪池 11:00–20:00（19:00 最後入場），日式澡堂 12:00–22:00（21:00 最後入場），記得帶泳衣</small></span></li>
+        <li><span class="t">晚間</span><span class="dot"></span><span class="what">晚餐、晚間主秀（約 20:30）與派對<small>睡前至滑雪學校櫃台登記隔日課程、為孩童報名隔日兒童俱樂部</small></span></li>
+      </ul>
+    </article>
+
+    <article class="day" id="day3">
+      <div class="day-head"><span class="day-badge">Day 3</span><h3>滑雪課程第 2 天</h3><span class="day-date">1/31（日）</span></div>
+      <ul class="timeline">
+        <li><span class="t">全天</span><span class="dot"></span><span class="what">滑雪課程＋自由活動<small>節奏同 Day 2；可視體力安排 SPA、健身中心（24 小時，器材限 18 歲以上）或瑜珈（11 歲以上）</small></span></li>
+        <li><span class="t">晚間</span><span class="dot"></span><span class="what">可預約 Haku 日式燒肉晚餐<small>約 18:00–20:30，須於前一天至禮賓部預約</small></span></li>
+      </ul>
+    </article>
+
+    <article class="day" id="day4">
+      <div class="day-head"><span class="day-badge">Day 4</span><h3>滑雪課程第 3 天</h3><span class="day-date">2/1（一）</span></div>
+      <ul class="timeline">
+        <li><span class="t">全天</span><span class="dot"></span><span class="what">滑雪課程＋自由活動<small>可考慮村外旅遊或愛絲冰城（Ice Village，星野集團營運，額外付費，營業時間與票價以星野公告為準）</small></span></li>
+      </ul>
+    </article>
+
+    <article class="day" id="day5">
+      <div class="day-head"><span class="day-badge">Day 5</span><h3>滑雪課程最後一天</h3><span class="day-date">2/2（二）</span></div>
+      <ul class="timeline">
+        <li><span class="t">全天</span><span class="dot"></span><span class="what">最後一天團體課程，傍晚歸還雪具、整理行李</span></li>
+        <li><span class="t">12:00 前</span><span class="dot"></span><span class="what">如需延遲退房，須於今天中午 12:00 前洽櫃檯（額外付費）<small>但回程接駁推算上午出發，延遲退房實用性有限</small></span></li>
+        <li><span class="t">晚間</span><span class="dot"></span><span class="what">確認隔日回程接駁車時間與集合地點</span></li>
+      </ul>
+    </article>
+
+    <article class="day" id="day6">
+      <div class="day-head"><span class="day-badge">Day 6</span><h3>退房 · 回台灣</h3><span class="day-date">2/3（三）</span><span class="tag tag-booked">接駁＋航班已含</span></div>
+      <ul class="timeline">
+        <li><span class="t">10:00 前</span><span class="dot"></span><span class="what">退房，至接待櫃檯歸還 Club Med Pass</span></li>
+        <li><span class="t">10:40</span><span class="dot"></span><span class="what">接駁車出發（推算）<small>依行前須知班表，15:20 起飛對應 TOM08：10:40 出發、12:40 抵達國際航廈（該班次建議最早航班起飛 14:40）。實際班次以度假村通知為準</small></span></li>
+        <li><span class="t">12:40</span><span class="dot"></span><span class="what">抵達新千歲機場國際航廈（推算）</span></li>
+        <li><span class="t">15:20</span><span class="dot"></span><span class="what">JX851 起飛，新千歲 → 桃園</span></li>
+        <li><span class="t">19:05</span><span class="dot"></span><span class="what">抵達桃園國際機場</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="transfer">
+    <h2 class="sec-title">接駁注意事項</h2>
+    <div class="box">
+      <ul>
+        <li>去程：新千歲機場通關、提領行李後，至國際線航廈入境大廳 Club Med 接機櫃台報到；合車巴士可能在機場等待 1–3.5 小時。</li>
+        <li>車程約 90–120 分鐘，依天氣與路況而定；班次與時間 Club Med 保有最終變更權利，航班若有異動請通知度假村。</li>
+        <li>接駁車為自由席、不劃位，辦理乘車手續後依序上車；車內禁止吸菸；不提供兒童安全座椅，如有需要請自行攜帶。</li>
+        <li>本頁的接駁班次（去程 TOM07、回程 TOM08）是依行前須知班表與航班時間推算，實際以現場報到與度假村通知為準。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <h2 class="sec-title">行前須知清單</h2>
+    <div class="box">
+      <ul>
+        <li><b>證件：</b>護照（以回國日為基準需 6 個月以上效期、2 頁以上空白頁）、護照影本、電子機票紀錄、入住憑證（Voucher）、證件大頭照片數張。台灣護照入境日本享 90 天觀光免簽。</li>
+        <li><b>Visit Japan Web：</b>入境前先註冊，每人分別辦理（嬰幼兒可登入為同行家人、仍須個別登錄文件，最多追加 10 人），完成後出示 QR Code 給海關人員。</li>
+        <li><b>衣物：</b>衛生衣／褲、保暖衣、及膝長筒襪、毛線帽、手套、脖圍、防風外套／褲、防風護目鏡／墨鏡、防水防滑運動鞋、泳衣泳具、晚間派對半正式服裝。洋蔥式穿法，室內暖氣約 22–25 度。</li>
+        <li><b>孩童備品：</b>有姓名的小背包與姓名貼紙；奶瓶、奶粉、尿布依需求自備；嬰兒推車可自帶或向櫃檯洽詢租借（數量有限）。</li>
+        <li><b>盥洗用品：</b>房內有沐浴乳、洗髮精、吹風機、毛巾；不提供一次性用品，牙刷、牙膏、浴帽請自備。</li>
+        <li><b>其他：</b>感冒藥、撒隆巴斯、常用藥品；建議另行投保旅遊平安險與不便險；出發前下載 My Club Med APP 看活動、服裝主題與地圖。</li>
+        <li><b>村內資訊：</b>電話 +81-167-56-9800；電壓 100V；與台灣時差 +1 小時；平均溫度約 -10 至 -3 度；地址 Shimukappu-mura Aza, Yufutsu-gun, Hokkaido 079-2204, Japan。</li>
+        <li><b>付款與網路：</b>村內使用日幣現金，信用卡接受 VISA、MASTER、AMEX、JCB、銀聯；度假村不提供換幣服務。主要活動區域與客房有免費 Wi-Fi。</li>
+        <li><b>小提醒：</b>村內無須給小費；首日房內提供每人一瓶礦泉水，空瓶可至吧台或飲水機補水；未滿 20 歲不得購買及飲用酒精飲品，請配戴村內識別手環；貴重物品放房內保險箱。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="notes">
+    <h2 class="sec-title">值得先知道的幾件事</h2>
+    <div class="warn">
+      <ul>
+        <li>抵達日晚上才到度假村（推算 18:30），當天雪票實際上用不到，重點是吃晚餐、租雪具、登記隔天課程。</li>
+        <li>退房日雪票與設施可用到 15:00，但回程接駁推算 10:40 出發，當天基本滑不了，別排太滿。</li>
+        <li>團體滑雪課程與兒童俱樂部都要提前一天登記，建議每天晚餐後順手辦好隔天的。</li>
+        <li>雪具租借、雪服租借、私人課程、SPA、村外旅遊、愛絲冰城等為額外付費項目。</li>
+        <li>所有活動與餐廳時間以度假村現場公告為準。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>資料來源：Club Med 訂房明細與行前須知（Tomamu）。航班時間為訂房明細所載，接駁班次為依行前須知班表推算，實際以航空公司與 Club Med 通知為準。本頁不含訂位代號等個人資料。</p>
+    <p><a href="revised.html">2027 年 7 月北海道自駕行程（調整版）</a> · <a href="index.html">2027 年 7 月北海道自駕行程（原版）</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
